@@ -16,7 +16,7 @@ public class UsuarioServiceNojpa {
         this.usuarioRepository = usuarioRepository;
     }
 
-    public List<Usuario> listar() {
+    public List<Usuario> findAll() {
         return usuarioRepository.findAll();
     }
 
@@ -24,7 +24,12 @@ public class UsuarioServiceNojpa {
         return usuarioRepository.findById(id);
     }
 
-    public void guardar(Usuario usuario) {
+    public void save(Usuario usuario) {
         usuarioRepository.save(usuario);
     }
+
+    public void deleteById(Integer id) {
+        usuarioRepository.deleteById(id);
+    }
+
 }

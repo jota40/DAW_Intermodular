@@ -75,7 +75,7 @@ public class UsuarioRepositoryJava implements IUsuarioRepository<Usuario> {
 	}
 
 	@Override
-	public void delete(int id) {
+	public void deleteById(int id) {
 		String sql = "DELETE FROM usuarios WHERE id=?";
 		try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
 			ps.setInt(1, id);

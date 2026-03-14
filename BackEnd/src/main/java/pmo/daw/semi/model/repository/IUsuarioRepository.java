@@ -17,6 +17,6 @@ public interface IUsuarioRepository<T> {
 	void update(T u);
 
 	// Eliminar un usuario
-	void delete(int id);
+	void deleteById(int id);
 
 }

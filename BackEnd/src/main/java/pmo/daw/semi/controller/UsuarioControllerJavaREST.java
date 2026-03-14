@@ -39,29 +39,18 @@ public class UsuarioControllerJavaREST {
 
 			// GET /usuarios -> listar todos
 			if (method.equals("GET") && path.equals("/usuarios")) {
-				List<Usuario> usuarios = usuarioServiceJava.listarUsuarios();
-				StringBuilder sb = new StringBuilder();
-				for (Usuario u : usuarios)
-					sb.append(u).append("\n");
-				response = sb.toString();
+				response = findAll();
 
 				// POST /usuarios -> crear usuario
 			} else if (method.equals("POST") && path.equals("/usuarios")) {
 				InputStream is = exchange.getRequestBody();
 				String body = new String(is.readAllBytes(), StandardCharsets.UTF_8);
-				// espera formato simple: nombre,email
-				String[] partes = body.split(",");
-				if (partes.length == 2) {
-					usuarioServiceJava.crearUsuario(partes[0].trim(), partes[1].trim());
-					response = "Usuario creado";
-				} else {
-					response = "Formato inválido, usar nombre,email";
-				}
+				response = save(body);
 
 				// GET /usuarios/{id} -> obtener por id
 			} else if (method.equals("GET") && path.matches("/usuarios/\\d+")) {
 				int id = Integer.parseInt(path.substring("/usuarios/".length()));
-				Usuario u = usuarioServiceJava.buscarUsuario(id);
+				Usuario u = usuarioServiceJava.findById(id);
 				response = (u != null) ? u.toString() : "Usuario no encontrado";
 
 				// PUT /usuarios/{id} -> actualizar
@@ -71,7 +60,7 @@ public class UsuarioControllerJavaREST {
 				String body = new String(is.readAllBytes(), StandardCharsets.UTF_8);
 				String[] partes = body.split(",");
 				if (partes.length == 2) {
-					usuarioServiceJava.actualizarUsuario(id, partes[0].trim(), partes[1].trim());
+					usuarioServiceJava.update(id, partes[0].trim(), partes[1].trim());
 					response = "Usuario actualizado";
 				} else {
 					response = "Formato inválido, usar nombre,email";
@@ -80,7 +69,7 @@ public class UsuarioControllerJavaREST {
 				// DELETE /usuarios/{id} -> eliminar
 			} else if (method.equals("DELETE") && path.matches("/usuarios/\\d+")) {
 				int id = Integer.parseInt(path.substring("/usuarios/".length()));
-				usuarioServiceJava.eliminarUsuario(id);
+				usuarioServiceJava.delete(id);
 				response = "Usuario eliminado";
 
 			} else {
@@ -91,6 +80,25 @@ public class UsuarioControllerJavaREST {
 			OutputStream os = exchange.getResponseBody();
 			os.write(response.getBytes());
 			os.close();
+		}
+
+		private String save(String body) {
+			// espera formato simple: nombre,email
+			String[] partes = body.split(",");
+			if (partes.length == 2) {
+				usuarioServiceJava.crearUsuario(partes[0].trim(), partes[1].trim());
+				return "Usuario creado";
+			} else {
+				return "Formato inválido, usar nombre,email";
+			}
+		}
+
+		private String findAll() {
+			List<Usuario> usuarios = usuarioServiceJava.findAll();
+			StringBuilder sb = new StringBuilder();
+			for (Usuario u : usuarios)
+				sb.append(u).append("\n");
+			return sb.toString();
 		}
 	}
 }

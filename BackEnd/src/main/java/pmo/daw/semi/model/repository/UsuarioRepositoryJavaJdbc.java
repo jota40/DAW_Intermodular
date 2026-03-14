@@ -61,7 +61,7 @@ public class UsuarioRepositoryJavaJdbc implements IUsuarioRepository<Usuario> {
 
 	// Eliminar un usuario
 	@Override
-	public void delete(int id) {
+	public void deleteById(int id) {
 		String sql = "DELETE FROM usuarios WHERE id=?";
 		jdbcTemplate.update(sql, id);
 	}

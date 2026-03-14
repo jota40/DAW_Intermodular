@@ -28,7 +28,7 @@ public class UsuarioPresenterJava {
 	}
 
 	public void listarUsuarios() {
-		List<Usuario> usuarios = usuarioServiceJava.listarUsuarios();
+		List<Usuario> usuarios = usuarioServiceJava.findAll();
 		StringBuilder sb = new StringBuilder();
 		for (Usuario u : usuarios) {
 			sb.append(u).append("\n");
@@ -41,7 +41,7 @@ public class UsuarioPresenterJava {
 			int id = Integer.parseInt(usuarioViewJavaPresenter.getId());
 			String nombre = usuarioViewJavaPresenter.getNombre();
 			String email = usuarioViewJavaPresenter.getEmail();
-			usuarioServiceJava.actualizarUsuario(id, nombre, email);
+			usuarioServiceJava.update(id, nombre, email);
 			listarUsuarios();
 		} catch (NumberFormatException e) {
 			usuarioViewJavaPresenter.mostrarMensaje("ID inválido");
@@ -51,7 +51,7 @@ public class UsuarioPresenterJava {
 	public void eliminarUsuario() {
 		try {
 			int id = Integer.parseInt(usuarioViewJavaPresenter.getId());
-			usuarioServiceJava.eliminarUsuario(id);
+			usuarioServiceJava.delete(id);
 			listarUsuarios();
 		} catch (NumberFormatException e) {
 			usuarioViewJavaPresenter.mostrarMensaje("ID inválido");

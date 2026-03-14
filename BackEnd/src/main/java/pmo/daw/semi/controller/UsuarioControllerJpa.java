@@ -24,16 +24,16 @@ public class UsuarioControllerJpa {
 
     @GetMapping
     public List<Usuario> getUsuarios() {
-        return usuarioServiceJPA.listar();
+        return usuarioServiceJPA.findAll();
     }
 
     @GetMapping("/{id}")
     public Usuario getUsuario(@PathVariable Integer id) {
-        return usuarioServiceJPA.buscar(id);
+        return usuarioServiceJPA.findById(id);
     }
 
     @PostMapping
     public Usuario createUsuario(@RequestBody Usuario usuario) {
-        return usuarioServiceJPA.guardar(usuario);
+        return usuarioServiceJPA.save(usuario);
     }
 }

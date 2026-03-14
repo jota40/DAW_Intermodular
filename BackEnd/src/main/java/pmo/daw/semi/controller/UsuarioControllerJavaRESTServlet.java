@@ -30,7 +30,7 @@ public class UsuarioControllerJavaRESTServlet extends HttpServlet {
 
         if (path == null || path.equals("/")) {
             // GET /usuarios-java -> listar todos
-            List<Usuario> usuarios = usuarioServiceJava.listarUsuarios();
+            List<Usuario> usuarios = usuarioServiceJava.findAll();
             for (Usuario u : usuarios) {
                 out.println(u);
             }
@@ -38,7 +38,7 @@ public class UsuarioControllerJavaRESTServlet extends HttpServlet {
             // GET /usuarios-java/{id} -> obtener por id
             try {
                 int id = Integer.parseInt(path.substring(1)); // eliminar /
-                Usuario u = usuarioServiceJava.buscarUsuario(id);
+                Usuario u = usuarioServiceJava.findById(id);
                 if (u != null) {
                     out.println(u);
                 } else {
@@ -79,7 +79,7 @@ public class UsuarioControllerJavaRESTServlet extends HttpServlet {
             String body = req.getReader().lines().collect(Collectors.joining());
             String[] partes = body.split(",");
             if (partes.length == 2) {
-                usuarioServiceJava.actualizarUsuario(id, partes[0].trim(), partes[1].trim());
+                usuarioServiceJava.update(id, partes[0].trim(), partes[1].trim());
                 out.println("Usuario actualizado");
             } else {
                 out.println("Formato inválido, usar nombre,email");
@@ -99,7 +99,7 @@ public class UsuarioControllerJavaRESTServlet extends HttpServlet {
 
         if (path != null && path.matches("/\\d+")) {
             int id = Integer.parseInt(path.substring(1));
-            usuarioServiceJava.eliminarUsuario(id);
+            usuarioServiceJava.delete(id);
             out.println("Usuario eliminado");
         } else {
             out.println("ID inválido");

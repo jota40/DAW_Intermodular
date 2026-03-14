@@ -57,7 +57,7 @@ public class UsuarioRepositoryNojpa implements IUsuarioRepository<Usuario> {
 	}
 
 	@Override
-	public void delete(int id) {
+	public void deleteById(int id) {
 		// TODO Auto-generated method stub
 		
 	}

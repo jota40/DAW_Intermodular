@@ -24,7 +24,7 @@ public class UsuarioControllerNojpa {
 
     @GetMapping
     public List<Usuario> getUsuarios() {
-        return usuarioService.listar();
+        return usuarioService.findAll();
     }
 
     @GetMapping("/{id}")
@@ -34,7 +34,7 @@ public class UsuarioControllerNojpa {
 
     @PostMapping
     public String createUsuario(@RequestBody Usuario usuario) {
-        usuarioService.guardar(usuario);
+        usuarioService.save(usuario);
         return "Usuario guardado correctamente";
     }
 }

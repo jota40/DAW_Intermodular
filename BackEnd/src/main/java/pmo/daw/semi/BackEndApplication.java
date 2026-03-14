@@ -7,11 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.web.servlet.ServletComponentScan;
 
-import pmo.daw.semi.controller.UsuarioControllerJavaDesktop;
-import pmo.daw.semi.model.service.UsuarioServiceJava;
-import pmo.daw.semi.presenter.UsuarioPresenterJava;
-import pmo.daw.semi.view.UsuarioViewJavaController;
-import pmo.daw.semi.view.UsuarioViewJavaPresenter;
+import pmo.daw.semi.controller.UsuarioControllerJavaREST;
 
 @EnableConfigurationProperties
 @ServletComponentScan
@@ -21,8 +17,8 @@ public class BackEndApplication {
 		SpringApplication.run(BackEndApplication.class, args);
 		System.setProperty("java.awt.headless", "false");
 
-	//	UsuarioControllerJavaREST.start();
-
+		UsuarioControllerJavaREST.start();
+/*
 		javax.swing.SwingUtilities.invokeLater(new Runnable() {
 			public void run() {
 				UsuarioServiceJava usuarioServiceJava = new UsuarioServiceJava();
@@ -37,6 +33,6 @@ public class BackEndApplication {
 	                UsuarioViewJavaPresenter usuarioViewJavaPresenter = new UsuarioViewJavaPresenter();
 	                new UsuarioPresenterJava(usuarioViewJavaPresenter, usuarioServiceJava);
 	            }
-	        });
+	        });*/
 	}
 }

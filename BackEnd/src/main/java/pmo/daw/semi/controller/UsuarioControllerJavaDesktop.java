@@ -55,7 +55,7 @@ public class UsuarioControllerJavaDesktop {
     }
 
     private void listarUsuarios() {
-        List<Usuario> usuarios = usuarioServiceJava.listarUsuarios();
+        List<Usuario> usuarios = usuarioServiceJava.findAll();
         usuarioViewJavaController.areaUsuarios.setText("");
         for (Usuario u : usuarios) {
             usuarioViewJavaController.areaUsuarios.append(u + "\n");
@@ -67,7 +67,7 @@ public class UsuarioControllerJavaDesktop {
             int id = Integer.parseInt(usuarioViewJavaController.txtId.getText());
             String nombre = usuarioViewJavaController.txtNombre.getText();
             String email = usuarioViewJavaController.txtEmail.getText();
-            usuarioServiceJava.actualizarUsuario(id, nombre, email);
+            usuarioServiceJava.update(id, nombre, email);
             listarUsuarios();
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(usuarioViewJavaController, "ID inválido");
@@ -77,7 +77,7 @@ public class UsuarioControllerJavaDesktop {
     private void eliminarUsuario() {
         try {
             int id = Integer.parseInt(usuarioViewJavaController.txtId.getText());
-            usuarioServiceJava.eliminarUsuario(id);
+            usuarioServiceJava.delete(id);
             listarUsuarios();
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(usuarioViewJavaController, "ID inválido");

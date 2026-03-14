@@ -16,15 +16,20 @@ public class UsuarioServiceJpa {
         this.usuarioRepositoryJPA = usuarioRepositoryJPA;
     }
 
-    public List<Usuario> listar() {
+    public List<Usuario> findAll() {
         return usuarioRepositoryJPA.findAll();
     }
 
-    public Usuario buscar(Integer id) {
+    public Usuario findById(Integer id) {
         return usuarioRepositoryJPA.findById(id).orElse(null);
     }
 
-    public Usuario guardar(Usuario usuario) {
+    public Usuario save(Usuario usuario) {
         return usuarioRepositoryJPA.save(usuario);
+   }
+    
+    public void deleteById(Integer id) {
+        usuarioRepositoryJPA.deleteById(id);
     }
+
 }
